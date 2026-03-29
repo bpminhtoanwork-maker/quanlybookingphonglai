@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homestay Manager Pro v5.0</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- AUTH -->
+    <div id="auth-overlay" class="overlay">
+        <div class="auth-box">
+            <h2>HỆ THỐNG QUẢN TRỊ</h2>
+            <input type="password" id="auth-pass" placeholder="Mật khẩu (123)">
+            <button onclick="handleAuth()" id="auth-btn">Đăng Nhập</button>
+        </div>
+    </div>
+
+    <!-- MODAL ĐA NĂNG (Dịch vụ & Hóa đơn) -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none" onclick="if(event.target==this) closeModal()">
+        <div class="modal-box">
+            <div id="modal-content"></div>
+            <button class="btn-close-modal" onclick="closeModal()">Đóng</button>
+        </div>
+    </div>
+
+    <div id="main-content" class="container" style="display:none">
+        <header>
+            <div class="logo-area">
+                <h1>HOMESTAY PRO</h1>
+                <span id="view-title">Nhập Booking</span>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" id="btn-input" onclick="showTab('input')">➕ NHẬP LIỆU</button>
+                <button class="nav-btn" id="btn-report" onclick="showTab('report')">📊 BÁO CÁO</button>
+                <button onclick="logout()" class="btn-exit">Thoát</button>
+            </nav>
+        </header>
+
+        <!-- TAB NHẬP LIỆU -->
+        <div id="tab-input" class="tab-pane active">
+            <div class="card slide-card">
+                <div class="slide-controls">
+                    <button onclick="moveSlide(-7)" class="slide-arrow">❮</button>
+                    <div class="slide-selectors">
+                        <select id="slideMonth" onchange="jumpToDate()"></select>
+                        <select id="slideWeek" onchange="jumpToDate()">
+                            <option value="1">Tuần 1</option><option value="2">Tuần 2</option>
+                            <option value="3">Tuần 3</option><option value="4">Tuần 4</option>
+                        </select>
+                    </div>
+                    <button onclick="moveSlide(7)" class="slide-arrow">❯</button>
+                </div>
+                <div class="availability-wrapper"><table id="slideGrid"><thead><tr id="gridHeader"></tr></thead><tbody id="gridBody"></tbody></table></div>
+            </div>
+
+            <div class="card">
+                <h3>Phiếu Đặt Phòng</h3>
+                <form id="bookingForm">
+                    <input type="hidden" id="editIndex" value="-1">
+                    <div class="form-row">
+                        <input type="text" id="guestName" placeholder="Tên khách" required>
+                        <select id="guestSource">
+                            <option value="Page">Fanpage</option><option value="Tiktok">Tiktok</option>
+                            <option value="Booking">Booking.com</option><option value="Airbnb">Airbnb</option>
+                            <option value="Giới thiệu">Người quen</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <select id="roomNumber" required>
+                            <option value="">Chọn phòng</option>
+                            <script>for(let i=1;i<=10;i++) document.write(`<option value="R${i}">Phòng R${i}</option>`);</script>
+                        </select>
+                        <div class="input-box"><label>Check-in</label><input type="date" id="checkIn" required></div>
+                        <div class="input-box"><label>Check-out</label><input type="date" id="checkOut" required></div>
+                    </div>
+                    <div class="form-row">
+                        <input type="number" id="manualPrice" placeholder="Giá/đêm (Trống = Tự tính)">
+                        <button type="submit" class="btn-save">LƯU ĐẶT PHÒNG</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- TAB BÁO CÁO -->
+        <div id="tab-report" class="tab-pane">
+            <div class="card filter-row">
+                <div class="filter-type-selector">
+                    <button class="f-type-btn active" onclick="setReportMode('date', this)">Ngày</button>
+                    <button class="f-type-btn" onclick="setReportMode('month', this)">Tháng</button>
+                </div>
+                <div class="filter-input-area">
+                    <input type="date" id="reportDate" onchange="updateReport()">
+                    <input type="month" id="reportMonth" onchange="updateReport()" style="display:none">
+                </div>
+                <button class="btn-excel" onclick="exportExcel()">📥 Xuất Excel</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card stat-box"><span>Doanh Thu</span><b id="totalR">0đ</b></div>
+                <div class="card stat-box"><span>Công Suất</span><b id="totalO">0%</b></div>
+            </div>
+
+            <div class="card">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr><th>Phòng</th><th>Khách (Bill)</th><th>Thời Gian</th><th>Dịch Vụ</th><th>Tổng</th><th>Xóa</th></tr>
+                        </thead>
+                        <tbody id="reportTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <button onclick="resetData()" class="btn-reset">⚠️ RESET DỮ LIỆU</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

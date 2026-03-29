@@ -1,0 +1,39 @@
+:root { --primary: #1a73e8; --success: #34a853; --danger: #d93025; --bg: #f1f3f4; --border: #dadce0; }
+body { font-family: -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 10px; }
+.container { max-width: 1000px; margin: auto; }
+.card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); margin-bottom: 15px; }
+
+/* MODAL & INVOICE */
+.modal-overlay { position: fixed; inset:0; background: rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; z-index:9999; }
+.modal-box { background:white; padding:25px; border-radius:15px; width:90%; max-width:450px; max-height:85vh; overflow-y:auto; }
+.invoice-table { width:100%; border-collapse:collapse; margin:15px 0; }
+.invoice-table td { padding:10px 0; border-bottom:1px solid #eee; }
+.total-row { color:var(--danger); font-weight:bold; font-size:1.3rem; }
+.guest-link { color: var(--primary); font-weight: bold; text-decoration: none; border-bottom: 1px dashed var(--primary); }
+
+/* SLIDER GRID */
+.availability-wrapper { overflow-x:auto; border: 1px solid #eee; border-radius: 8px; }
+#slideGrid { width:100%; border-collapse:collapse; text-align:center; font-size:12px; min-width:700px; }
+#slideGrid th, #slideGrid td { border:1px solid #eee; padding:12px 5px; }
+.grid-room-head { background:#f1f3f4; position:sticky; left:0; font-weight:bold; }
+.busy { background:#feebeb; color:#b91c1c; font-weight:bold; font-size:11px; }
+.free { background:#f0fdf4; color:#15803d; }
+
+/* TABS & BUTTONS */
+header { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #ddd; padding-bottom:10px; margin-bottom:15px; }
+.nav-btn { padding:10px 18px; border:none; border-radius:20px; font-weight:bold; cursor:pointer; background:#e0e0e0; }
+.nav-btn.active { background:var(--primary); color:white; }
+.btn-save { background:var(--success); color:white; border:none; padding:15px; border-radius:8px; width:100%; font-weight:bold; cursor:pointer; font-size:16px; }
+.btn-srv { background:#e8eaed; border:1px solid #ccc; padding:6px 10px; border-radius:5px; cursor:pointer; font-size:11px; }
+
+/* FORM MODAL */
+.form-group-modal input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box; }
+.btn-close-modal { width: 100%; padding: 10px; background: #666; color: white; border: none; border-radius: 8px; margin-top: 10px; cursor: pointer; }
+
+/* RESPONSIVE */
+@media (max-width:768px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .form-row input { min-width: 100%; }
+    .main-nav { display:flex; gap: 5px; }
+    .nav-btn { padding: 8px; font-size: 11px; }
+}
